@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Combine uncompressed PCM WAV files without third-party Python packages."""
+"""Combine uncompressed PCM WAV files, with native file drop support via tkinterdnd2."""
 import os
 import sys
 import queue
@@ -9,6 +9,7 @@ import wave
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
+from tkinterdnd2 import DND_FILES, TkinterDnD
 
 
 def combine_wav(files, output, progress=lambda n: None):
@@ -78,7 +79,7 @@ class App:
         frame = ttk.Frame(root, padding=16)
         frame.pack(fill='both', expand=True)
         ttk.Label(frame, text='WAV Combiner', font=('TkDefaultFont', 19, 'bold')).pack(anchor='w')
-        ttk.Label(frame, text='Add PCM WAV files, arrange their order, then combine.').pack(anchor='w', pady=(4, 12))
+        ttk.Label(frame, text='Drop WAV files or folders into the list, or use Add Files.').pack(anchor='w', pady=(4, 12))
         bar = ttk.Frame(frame)
         bar.pack(fill='x', pady=(0, 8))
         self.buttons = []
@@ -93,6 +94,8 @@ class App:
         scroll = ttk.Scrollbar(table, orient='vertical', command=self.listbox.yview)
         scroll.pack(side='right', fill='y')
         self.listbox.configure(yscrollcommand=scroll.set)
+        self.listbox.drop_target_register(DND_FILES)
+        self.listbox.dnd_bind('<<Drop>>', self.drop_files)
         self.status = tk.StringVar(value='No files selected')
         ttk.Label(frame, textvariable=self.status, wraplength=650).pack(anchor='w', pady=(8, 4))
         self.progress = ttk.Progressbar(frame, maximum=100, mode='determinate')
@@ -117,6 +120,24 @@ class App:
             if path.is_file() and path not in self.files:
                 self.files.append(path)
         self.refresh()
+
+    def drop_files(self, event):
+        if self.busy:
+            return "refuse_drop"
+        paths = []
+        for item in self.root.tk.splitlist(event.data):
+            path = Path(item).expanduser()
+            if path.is_dir():
+                paths.extend(sorted(
+                    (p for p in path.iterdir() if p.is_file() and p.suffix.lower() == ".wav"),
+                    key=lambda p: p.name.casefold(),
+                ))
+            elif path.is_file() and path.suffix.lower() == ".wav":
+                paths.append(path)
+        if paths:
+            self.add(paths)
+            return "copy"
+        return "refuse_drop"
 
     def add_files(self):
         paths = filedialog.askopenfilenames(title='Select WAV files', filetypes=[('WAV audio', '*.wav *.WAV'), ('All files', '*')])
@@ -207,7 +228,7 @@ class App:
 
 
 if __name__ == '__main__':
-    root = tk.Tk()
+    root = TkinterDnD.Tk()
     app = App(root)
     paths = []
     for arg in sys.argv[1:]:
