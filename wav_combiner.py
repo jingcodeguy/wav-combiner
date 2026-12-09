@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Combine uncompressed PCM WAV files without third-party Python packages."""
 import os
+import sys
 import queue
 import tempfile
 import threading
@@ -207,5 +208,17 @@ class App:
 
 if __name__ == '__main__':
     root = tk.Tk()
-    App(root)
+    app = App(root)
+    paths = []
+    for arg in sys.argv[1:]:
+        path = Path(arg).expanduser()
+        if path.is_dir():
+            paths.extend(sorted(
+                (p for p in path.iterdir() if p.is_file() and p.suffix.lower() == '.wav'),
+                key=lambda p: p.name.casefold(),
+            ))
+        elif path.is_file() and path.suffix.lower() == '.wav':
+            paths.append(path)
+    if paths:
+        app.add(paths)
     root.mainloop()
