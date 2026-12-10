@@ -8,13 +8,14 @@
 
 # WAV Combiner
 
-**Join WAV recordings into one file without re-encoding.** Your audio stays on your computer.
+**A lightweight WAV combiner for everyday recording work.** Join multiple WAV recordings into one file with no re-encoding and no uploads. The standalone version is designed for offline use.
 
-Install Python once. The first launch needs internet access to install the required package. After that, just double-click the launcher. No Conda, Homebrew, or `winget` needed.
+If you run from source, install Python once. The first launch needs internet access to install the required package. After that, just double-click the launcher. No Conda, Homebrew, or `winget` needed.
 
 <!-- Keep the language switch separate from the centered section navigation in both READMEs. -->
 <p align="center">
   <a href="#why-i-made-this">Why I made this</a> ·
+  <a href="#choose-the-right-tool">Choose the right tool</a> ·
   <a href="#install-on-macos">Install on macOS</a> ·
   <a href="#install-on-windows">Install on Windows</a> ·
   <a href="#join-recordings">Join recordings</a> ·
@@ -28,7 +29,38 @@ A Thai friend helps organize recordings of a monk’s Dhamma talks at a temple. 
 
 My friend isn’t very proficient with computers, so I kept it to two steps: add the recordings and change the order if needed, then combine and save. No commands to type.
 
-### Using the source code
+## Choose the right tool
+
+WAV Combiner is for joining recordings without having to learn an audio editor or rely on internet access.
+
+| If you want to… | A good fit is… |
+|---|---|
+| Quickly join small audio files over a reliable connection | An online audio joiner |
+| Join audio without uploading it | A browser tool that processes audio locally, or WAV Combiner for supported PCM WAVs |
+| Trim, mix, or apply audio effects | An audio editor such as Audacity |
+| Automate audio processing in scripts | A command-line tool such as FFmpeg |
+| Join large WAV recordings where internet access is limited | Standalone WAV Combiner, within the [output limit](#join-recordings) |
+| Join WAV recordings without learning an editor | WAV Combiner |
+
+### Designed for offline use
+
+A browser tool can process your audio on your computer and still need internet access to load.
+
+**Key:** ✅ Required · ❌ Not required · ⚠️ Depends on the tool or setup
+
+| Requirement | Online tool (server processing) | Browser tool (local processing) | WAV Combiner (standalone) |
+|---|---|---|---|
+| Internet access on first launch | ✅ Required | ⚠️ Usually required | ❌ Not required by design |
+| Uploading audio files | ✅ Required | ❌ Not required | ❌ Not required |
+| Internet access to reopen the tool | ✅ Required | ⚠️ Depends on offline support | ❌ Not required by design |
+| Access to an external website | ✅ Required | ⚠️ Usually required | ❌ Not required |
+| Re-encoding audio to join it | ⚠️ Depends on the tool | ⚠️ Depends on the tool | ❌ Not required for supported PCM WAVs |
+
+Once you have the standalone installer or executable, it’s designed to be shareable on a USB drive and usable where there’s no internet connection. That’s the original use case: joining several 256 MB recordings at a temple with limited internet access.
+
+Running from Python source still requires internet access to install dependencies during first-time setup. We haven’t yet verified a fully offline first launch of the standalone builds.
+
+## Install from source
 
 ### Install on macOS
 
