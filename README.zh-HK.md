@@ -111,3 +111,7 @@
 ## 發佈版本
 
 幾時揀版本同點樣推 tag，請睇[發佈步驟（英文）](CONTRIBUTING.md#cut-a-release)。
+
+## 授權
+
+WAV Combiner 採用 [MIT 授權條款](LICENSE)。

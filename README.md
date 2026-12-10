@@ -113,3 +113,7 @@ In Automator, create an **Application** and add **Run Shell Script**. Set **Shel
 ## Releasing
 
 See [Contributing and releasing](CONTRIBUTING.md) for when to pick and push a version tag.
+
+## License
+
+WAV Combiner is licensed under the [MIT License](LICENSE).
