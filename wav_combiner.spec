@@ -21,6 +21,7 @@ if sys.platform == "darwin":
     app = BUNDLE(
         files,
         name="WAV Combiner.app",
+        icon="assets/mac_icon.icns",
         bundle_identifier="com.simongcc.wavcombiner",
         version=version,
     )
@@ -48,6 +49,7 @@ elif sys.platform == "win32":
         analysis.binaries,
         analysis.datas,
         name="WAV-Combiner-Windows-x64",
+        icon="assets/win_icon.ico",
         console=False,
         upx=False,
         version=version_resource,
